@@ -1,0 +1,22 @@
+services:
+  nginx:
+    build: ./nginx
+    container_name: nginx_container
+    ports:
+      - "8080:80"
+      - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
+    volumes:
+      - ./logs:/var/log/nginx
+
+  script:
+    build: ./script
+    container_name: script_container
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./logs:/var/log/nginx
+      - ./logs/task15:/var/log/task15
+    depends_on:
+      - nginx
